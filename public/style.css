@@ -99,8 +99,6 @@ figcaption:before{content:"";background:#392451;border:2px solid var(--purple);w
 #map{height:clamp(390px,38vw,560px);border-radius:18px;background:#eeeaf5;isolation:isolate;color-scheme:light}
 #map .leaflet-tooltip{padding:1px 4px;font-size:11px;color:#231335}
 #map .leaflet-control-attribution{font-size:10px}
-.source{display:block;color:#bcb9c4;font-size:12px;margin-top:12px}
-.source a{text-decoration:underline}
 #reset-map{color:var(--purple);margin-left:auto;white-space:nowrap}
 #coverage>*,#contact>*{min-width:0}
 #contact{border-top:1px solid #343237}
