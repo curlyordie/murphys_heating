@@ -1,41 +1,101 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Murphy’s Heating — Coming Soon</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      background: radial-gradient(ellipse at bottom, #47281f, transparent 65%), #111923;
-      color: #fff7eb;
-      font-family: system-ui, sans-serif;
-    }
-    main { padding: 2rem 1rem; }
-    svg { width: 4rem; }
-    p { font-weight: 650; font-size: clamp(1rem, 3vw, 1.4rem); }
-    h1 {
-      margin: .4em 0;
-      font-size: clamp(2rem, 11vw, 7rem);
-      letter-spacing: -.06em;
-      line-height: 1.1;
-    }
-    span { color: #ff8b49; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murphy’s Heating | Home Heating &amp; Boiler Services</title>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <main>
-    <svg viewBox="0 0 64 80" aria-hidden="true">
-      <path fill="#ff803d" d="M32 78C-3 78-6 43 16 24Q14 37 23 41C37 28 22 15 35 2C36 21 61 30 61 51Q61 76 32 78Z"/>
-      <path fill="#ffda92" d="M32 78C11 74 23 57 35 44C35 55 57 69 32 78Z"/>
-    </svg>
-    <p>Murphy’s Heating</p>
-    <h1>Coming soon<span>.</span></h1>
-  </main>
+<body id="home">
+<header><div class="wrap bar">
+<a class="logo" href="#home">
+<svg viewBox="0 0 48 56" width="42" aria-hidden="true"><path fill="#ff6428" d="M21 1C42 15 50 31 41 45Q36 53 26 54C38 44 30 35 25 30Q25 37 19 41Q14 47 21 54C1 51-5 30 11 16Q9 25 15 27C23 20 25 12 21 1Z"/></svg>
+<span>Murphy’s<small>Heating</small></span></a>
+<nav id="links"><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About us</a><a href="#faq">FAQs</a></nav>
+<button class="cta" data-quote>Quote request <i aria-hidden="true"></i></button>
+<button id="menu" aria-expanded="false" aria-controls="links" aria-label="Toggle navigation">☰</button>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="label">Home heating specialists</div>
+<h1>Reliable heating.<br><em>Warmer homes.</em></h1>
+<p>From boiler repairs to a brand new heating system, we’ll help keep your home warm and your hot water running.</p>
+<div class="actions"><button data-quote class="cta">Prepare a quote <i aria-hidden="true"></i></button><a href="#services">Our services <i>↓</i></a></div>
+</div></section>
+<section class="wrap block" id="services">
+<div class="label">Our services</div>
+<h2>How can we help?</h2>
+<div class="grid">
+<article>
+<svg viewBox="0 0 48 48"><rect x="10" y="4" width="28" height="35" rx="5"/><path d="M10 27h28M17 39v6m14-6v6M17 33h4m8 0h2"/><circle cx="24" cy="16" r="5"/></svg>
+<h3>Boiler installation</h3><p>Replacing an old boiler? We’ll help you choose one that fits your space and hot water needs.</p>
+<button data-quote>Plan an installation</button></article>
+<article>
+<svg viewBox="0 0 48 48"><path d="M42 12l-9 9-6-6 9-9a13 13 0 0 0-17 16L5 36a5 5 0 0 0 7 7l14-14a13 13 0 0 0 16-17Z"/></svg>
+<h3>Repairs &amp; servicing</h3><p>From a sudden loss of hot water to your annual boiler service, we’ll check what needs attention.</p>
+<button data-quote>Describe a problem</button></article>
+<article>
+<svg viewBox="0 0 48 48"><rect x="6" y="15" width="36" height="24" rx="4"/><path d="M13 20v14m7-14v14m8-14v14m7-14v14M12 39v5m24-5v5M2 21h4m36 11h4M15 10c4-4-4-4 0-8m9 8c4-4-4-4 0-8m9 8c4-4-4-4 0-8"/></svg>
+<h3>Central heating</h3><p>Cold spots or uneven temperatures? We’ll check your radiators, pipework and controls.</p>
+<button data-quote>Discuss your heating</button></article>
+</div></section>
+<section class="pale" id="about"><div class="wrap block split">
+<div><div class="label">About us</div><h2>Murphy’s Heating</h2></div>
+<div><p>We help homeowners repair, maintain and upgrade their heating. We start with what’s happening in your home, whether it’s a noisy boiler or one room that never warms up.</p><p>We’ll explain the options and agree the work with you before we start.</p><button class="cta" data-quote>Quote request <i aria-hidden="true"></i></button></div>
+</div></section>
+<section class="wrap block split" id="faq">
+<div><div class="label">FAQs</div><h2>Heating questions</h2></div>
+<div>
+<details><summary>How often should I service my boiler?</summary><p>Most manufacturers recommend a service every year. Check your boiler manual for the interval and any warranty requirements.</p></details>
+<details><summary>Should I repair or replace my boiler?</summary><p>Consider its age, how often it breaks down, and the cost of parts. A one-off repair can make sense for a newer boiler. Frequent faults may make replacement more economical.</p></details>
+<details><summary>What information helps with a quote?</summary><p>Include your boiler make and model if known, any displayed fault code, and which rooms or taps are affected.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap bar">© Murphy’s Heating<a href="#home">Back to top ↑</a></div></footer>
+<dialog aria-labelledby="title">
+<button id="close" aria-label="Close">×</button>
+<h2 id="title">Prepare a quote request</h2>
+<p>Contact details are coming soon. Copy your request to save it for later. Nothing is sent online.</p>
+<label>Service<select id="service"><option>General enquiry</option></select></label>
+<label>How can we help?<textarea rows="4" placeholder="Tell us about your heating system"></textarea></label>
+<button id="copy" class="cta">Copy request</button>
+<output aria-live="polite"></output>
+</dialog>
+<script>
+const menu = document.querySelector('#menu');
+const nav = document.querySelector('nav');
+function toggle(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('visible', open);
+}
+menu.onclick = () => toggle(!nav.classList.contains('visible'));
+nav.onclick = () => toggle(false);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') toggle(false);
+});
+const dialog = document.querySelector('dialog');
+const service = dialog.querySelector('select');
+const statusText = dialog.querySelector('output');
+document.querySelectorAll('h3').forEach(title => service.add(new Option(title.textContent)));
+document.querySelectorAll('[data-quote]').forEach(button => {
+  button.onclick = () => {
+    toggle(false);
+    service.value = button.closest('article')?.querySelector('h3').textContent || 'General enquiry';
+    statusText.textContent = '';
+    dialog.showModal();
+  };
+});
+document.querySelector('#close').onclick = () => dialog.close();
+dialog.oninput = () => statusText.textContent = '';
+document.querySelector('#copy').onclick = async () => {
+  const request = 'Quote request for Murphy’s Heating — ' + service.value + '\n' + dialog.querySelector('textarea').value;
+  try {
+    await navigator.clipboard.writeText(request);
+    statusText.textContent = 'Copied to clipboard.';
+  } catch {
+    statusText.textContent = 'Select and copy this text manually: ' + request;
+  }
+};
+</script>
 </body>
 </html>
