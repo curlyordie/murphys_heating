@@ -78,8 +78,8 @@
 <label>Full name<input required id="customer" autocomplete="name" maxlength="90" pattern=".*\S.*"></label>
 <label>Contact number<input required type="tel" autocomplete="tel" id="phone" maxlength="25" pattern="(?=(?:[^0-9]*[0-9]){7,15}[^0-9]*$)[0-9+ .\(\)\-]+" title="Enter a phone number with 7 to 15 digits"></label>
 <label>Job address<input required id="address" autocomplete="address-line1" maxlength="200" pattern=".*\S.*" placeholder="House number, street and town"></label>
+<label>Postcode<input required pattern=".*\S.*" placeholder="e.g. M9 4AB" id="postcode" autocomplete="postal-code" maxlength="10"></label>
 <label>Service<select id="service"><option>General enquiry</option></select></label>
-<label>Postcode (optional)<input id="postcode" autocomplete="postal-code" maxlength="10"></label>
 <label>Preferred time<select id="time"><option>Flexible</option><option>Evening</option><option>Weekend</option></select></label>
 <label>How can we help?<textarea rows="4" placeholder="Tell us about your heating system"></textarea></label>
 <button class="cta whatsapp" type="submit">
@@ -119,7 +119,8 @@ document.querySelector('#enquiry').onsubmit = event => {
     'Service: ' + service.value,
     'Name: ' + value('#customer'),
     'Contact number: ' + value('#phone'),
-    'Address: ' + [value('#address'),value('#postcode')].filter(Boolean).join(', '),
+    'Address: ' + value('#address'),
+    'Postcode: ' + value('#postcode').toUpperCase(),
     'Preferred time: ' + value('#time'),
     value('#enquiry textarea')
   ].join('\n').trim();
