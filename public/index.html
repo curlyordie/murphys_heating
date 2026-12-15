@@ -77,8 +77,13 @@
 <form id="enquiry">
 <label>Full name<input required id="customer" autocomplete="name" maxlength="90" pattern=".*\S.*"></label>
 <label>Contact number<input required type="tel" autocomplete="tel" id="phone" maxlength="25" pattern="(?=(?:[^0-9]*[0-9]){7,15}[^0-9]*$)[0-9+ .\(\)\-]+" title="Enter a phone number with 7 to 15 digits"></label>
-<label>Job address<input required id="address" autocomplete="address-line1" maxlength="200" pattern=".*\S.*" placeholder="House number, street and town"></label>
+<label>Address line 1<input required id="address" autocomplete="address-line1" maxlength="200" pattern=".*\S.*" placeholder="House number and street"></label>
+<label>Address line 2 (optional)<input id="address2" autocomplete="address-line2" maxlength="120" placeholder="Flat, building or area"></label>
+<div id="location-help">Enter a town, a city or both.</div>
+<label>Town<input id="town" autocomplete="address-level3" maxlength="80" aria-describedby="location-help"></label>
+<label>City<input id="city" autocomplete="address-level2" maxlength="80" aria-describedby="location-help"></label>
 <label>Postcode<input required pattern=".*\S.*" placeholder="e.g. M9 4AB" id="postcode" autocomplete="postal-code" maxlength="10"></label>
+<label>Nearby landmark (optional)<input id="landmark" maxlength="150" placeholder="e.g. Opposite the library"></label>
 <label>Service<select id="service"><option>General enquiry</option></select></label>
 <label>Preferred time<select id="time"><option>Flexible</option><option>Evening</option><option>Weekend</option></select></label>
 <label>How can we help?<textarea rows="4" placeholder="Tell us about your heating system"></textarea></label>
@@ -111,6 +116,13 @@ document.querySelectorAll('[data-quote]').forEach(button => {
     document.querySelector('#customer').focus({preventScroll:true});
   };
 });
+const town = document.querySelector('#town');
+const city = document.querySelector('#city');
+function validateLocation() {
+  town.setCustomValidity(town.value.trim() || city.value.trim() ? '' : 'Enter a town or city.');
+}
+town.oninput = city.oninput = validateLocation;
+validateLocation();
 document.querySelector('#enquiry').onsubmit = event => {
   event.preventDefault();
   const value = selector => document.querySelector(selector).value.trim();
@@ -119,11 +131,15 @@ document.querySelector('#enquiry').onsubmit = event => {
     'Service: ' + service.value,
     'Name: ' + value('#customer'),
     'Contact number: ' + value('#phone'),
-    'Address: ' + value('#address'),
+    'Address line 1: ' + value('#address'),
+    value('#address2') && 'Address line 2: ' + value('#address2'),
+    value('#town') && 'Town: ' + value('#town'),
+    value('#city') && 'City: ' + value('#city'),
     'Postcode: ' + value('#postcode').toUpperCase(),
+    value('#landmark') && 'Landmark: ' + value('#landmark'),
     'Preferred time: ' + value('#time'),
     value('#enquiry textarea')
-  ].join('\n').trim();
+  ].filter(Boolean).join('\n').trim();
   window.open('https://wa.me/447534846750?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
 };
 </script>
