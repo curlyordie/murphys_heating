@@ -4,14 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Murphy’s Plumbing &amp; Heating Services | Home Heating &amp; Boiler Services</title>
+<link rel="stylesheet" href="leaflet/leaflet.css">
 <link rel="stylesheet" href="style.css">
+<script defer src="leaflet/leaflet.js"></script>
+<script defer src="map.js"></script>
 </head>
 <body id="home">
 <header><div class="wrap bar">
 <a class="logo" href="#home">
 <img src="logo.png" width="222" height="74" alt="Murphy’s Plumbing &amp; Heating Services"></a>
-<nav id="links"><a href="#services">Services</a><a href="#about">About us</a><a href="#coverage">Coverage</a><a href="#faq">FAQs</a></nav>
-<button class="cta" data-quote>Quote request <i aria-hidden="true"></i></button>
+<nav id="links"><a href="#services">Services</a><a href="#about">About us</a><a href="#coverage">Coverage</a><a href="#faq">FAQs</a><a class="mobile-contact" href="#contact">Contact</a></nav>
+<button class="cta" data-quote>Contact <i aria-hidden="true"></i></button>
 <button id="menu" aria-expanded="false" aria-controls="links" aria-label="Toggle navigation">☰</button>
 </div></header>
 <main>
@@ -19,7 +22,7 @@
 <div class="label">North Manchester</div>
 <h1>Reliable heating.<br><em>Warmer homes.</em></h1>
 <p>From boiler repairs to a brand new heating system, we’ll help keep your home warm and your hot water running.</p>
-<div class="actions"><button data-quote class="cta">Prepare a quote <i aria-hidden="true"></i></button><a href="#services">Our services <i>↓</i></a></div>
+<div class="actions"><button data-quote class="cta">Get a quote <i aria-hidden="true"></i></button><a href="#services">Our services <i>↓</i></a></div>
 </div></section>
 <section class="wrap block" id="services">
 <div class="label">Our services</div>
@@ -40,7 +43,7 @@
 </div></section>
 <section class="pale" id="about"><div class="wrap block split">
 <div><div class="label">About us</div><h2>Murphy’s Plumbing &amp; Heating Services</h2></div>
-<div><p>We specialise in domestic heating and boiler work across North Manchester. Our domestic gas engineer is Gas Safe qualified. We start with what’s happening in your home, whether it’s a noisy boiler or one room that never warms up.</p><p>We’ll explain the options and agree the work with you before we start.</p><button class="cta" data-quote>Quote request <i aria-hidden="true"></i></button></div>
+<div><p>We specialise in domestic heating and boiler work across North Manchester. Our domestic gas engineer is Gas Safe qualified. We start with what’s happening in your home, whether it’s a noisy boiler or one room that never warms up.</p><p>We’ll explain the options and agree the work with you before we start.</p><button class="cta" data-quote>Contact <i aria-hidden="true"></i></button></div>
 </div></section>
 <section class="wrap block split" id="coverage">
 <div>
@@ -49,11 +52,12 @@
 <p>The map shows our usual coverage around Blackley, Crumpsall, Harpurhey, Moston, Newton Heath and Cheetham Hill.</p>
 <p>Near the edge of the shaded area? Include your postcode in your enquiry so we can confirm coverage.</p>
 <p>Evening and weekend appointments may be available on request.</p>
-<button class="cta" data-quote>Prepare an enquiry <i aria-hidden="true"></i></button>
+<button class="cta" data-quote>Enquire on WhatsApp <i aria-hidden="true"></i></button>
 </div>
 <figure>
-<img src="north-manchester.svg" width="560" height="424" alt="Purple outline showing the approximate service area between Manchester city centre and the M60, around the six neighbourhoods listed.">
-<figcaption>Approximate service boundary · Map not to scale</figcaption>
+<div id="map" aria-label="Interactive North Manchester coverage map" role="region"></div>
+<figcaption>Approximate service area <button id="reset-map">Reset view</button></figcaption>
+<small class="source">Based on the <a href="https://github.com/ONSvisual/topojson_boundaries/blob/master/geogCCG2015.json">2015 NHS North Manchester boundary</a>. Contains National Statistics and OS data © Crown copyright and database right 2015. <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence</a>.</small>
 </figure>
 </section>
 <section class="wrap block split" id="faq">
@@ -63,19 +67,28 @@
 <details><summary>Should I repair or replace my boiler?</summary><p>Consider its age, how often it breaks down, and the cost of parts. A one-off repair can make sense for a newer boiler. Frequent faults may make replacement more economical.</p></details>
 <details><summary>What information helps with a quote?</summary><p>Include your boiler make and model if known, any displayed fault code, and which rooms or taps are affected.</p></details>
 </div></section>
-</main>
-<footer><div class="wrap bar">© Murphy’s Plumbing &amp; Heating Services<a href="#home">Back to top ↑</a></div></footer>
-<dialog aria-labelledby="title">
-<button id="close" aria-label="Close">×</button>
-<h2 id="title">Prepare a quote request</h2>
-<p>Contact details are coming soon. Copy your request to save it for later. Nothing is sent online.</p>
+<section id="contact" class="wrap block split">
+<div>
+<div class="label">Contact</div>
+<h2>Chat on WhatsApp</h2>
+<p>Tell us what you need and where the job is. We’ll use your address to check coverage.</p>
+<p>WhatsApp will open a draft for <strong>+44 7534 846750</strong>. You can edit it before you press Send.</p>
+</div>
+<form id="enquiry">
+<label>Full name<input required id="customer" autocomplete="name" maxlength="90" pattern=".*\S.*"></label>
+<label>Contact number<input required type="tel" autocomplete="tel" id="phone" maxlength="25" pattern="(?=(?:[^0-9]*[0-9]){7,15}[^0-9]*$)[0-9+ .\(\)\-]+" title="Enter a phone number with 7 to 15 digits"></label>
+<label>Job address<input required id="address" autocomplete="address-line1" maxlength="200" pattern=".*\S.*" placeholder="House number, street and town"></label>
 <label>Service<select id="service"><option>General enquiry</option></select></label>
 <label>Postcode (optional)<input id="postcode" autocomplete="postal-code" maxlength="10"></label>
 <label>Preferred time<select id="time"><option>Flexible</option><option>Evening</option><option>Weekend</option></select></label>
 <label>How can we help?<textarea rows="4" placeholder="Tell us about your heating system"></textarea></label>
-<button id="copy" class="cta">Copy request</button>
-<output aria-live="polite"></output>
-</dialog>
+<button class="cta whatsapp" type="submit">
+<svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 21l1.3-5A10 10 0 1 1 8 20Z"/><path d="M7 7q1-1 2 0l1.3 3-1 1.4q1.1 2.3 3.7 3.2l1.3-1.6 3 1.5q.5 3-3 3Q8 16 6.5 10Q6 8 7 7"/></svg>
+Open WhatsApp</button>
+</form>
+</section>
+</main>
+<footer><div class="wrap bar">© Murphy’s Plumbing &amp; Heating Services<a href="#home">Back to top ↑</a></div></footer>
 <script>
 const menu = document.querySelector('#menu');
 const nav = document.querySelector('nav');
@@ -88,30 +101,29 @@ nav.onclick = () => toggle(false);
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') toggle(false);
 });
-const dialog = document.querySelector('dialog');
-const service = dialog.querySelector('select');
-const statusText = dialog.querySelector('output');
-document.querySelectorAll('h3').forEach(title => service.add(new Option(title.textContent)));
+const service = document.querySelector('#service');
+document.querySelectorAll('article h3').forEach(title => service.add(new Option(title.textContent)));
 document.querySelectorAll('[data-quote]').forEach(button => {
   button.onclick = () => {
     toggle(false);
     service.value = button.closest('article')?.querySelector('h3').textContent || 'General enquiry';
-    statusText.textContent = '';
-    dialog.showModal();
+    location.hash = 'contact';
+    document.querySelector('#customer').focus({preventScroll:true});
   };
 });
-document.querySelector('#close').onclick = () => dialog.close();
-dialog.oninput = () => statusText.textContent = '';
-document.querySelector('#copy').onclick = async () => {
-  const request = 'Quote request for Murphy’s Plumbing & Heating Services — ' + service.value
-    + '\nPostcode: ' + (document.querySelector('#postcode').value.trim() || 'Not provided')
-    + '\nPreferred time: ' + document.querySelector('#time').value + '\n' + dialog.querySelector('textarea').value;
-  try {
-    await navigator.clipboard.writeText(request);
-    statusText.textContent = 'Copied to clipboard.';
-  } catch {
-    statusText.textContent = 'Select and copy this text manually: ' + request;
-  }
+document.querySelector('#enquiry').onsubmit = event => {
+  event.preventDefault();
+  const value = selector => document.querySelector(selector).value.trim();
+  const message = [
+    'Hi Murphy’s, I have a plumbing or heating enquiry.',
+    'Service: ' + service.value,
+    'Name: ' + value('#customer'),
+    'Contact number: ' + value('#phone'),
+    'Address: ' + [value('#address'),value('#postcode')].filter(Boolean).join(', '),
+    'Preferred time: ' + value('#time'),
+    value('#enquiry textarea')
+  ].join('\n').trim();
+  window.open('https://wa.me/447534846750?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
 };
 </script>
 </body>
