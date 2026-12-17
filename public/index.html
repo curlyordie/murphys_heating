@@ -81,6 +81,14 @@
 <h2>Chat on WhatsApp</h2>
 <p>Tell us what you need and where the job is. We’ll use your address to check coverage.</p>
 <p>WhatsApp will open a draft for <strong>+44 7534 846750</strong>. You can edit it before you press Send.</p>
+<div class="contact-links">
+<a href="mailto:Murphysplumbingheating@gmail.com">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6l9 7 9-7"/></svg>
+<span>Murphysplumbingheating@gmail.com</span></a>
+<a href="https://www.instagram.com/murphys_heating/" target="_blank" rel="noopener noreferrer">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r="0.6"/></svg>
+<span>Instagram · @murphys_heating</span></a>
+</div>
 </div>
 <form id="enquiry">
 <label>Full name<input required id="customer" autocomplete="name" maxlength="90" pattern=".*\S.*"></label>
@@ -113,7 +121,16 @@ Open WhatsApp</button>
     </div>
     <iframe title="Murphy’s Plumbing and Heating Services on Google Maps" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4000!2d-2.326!3d53.561!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487ba5a98a6ee05f%3A0x226b7f9ae3144b8a!2sMurphys%20plumbing%20and%20heating%20services!5e0!3m2!1sen!2sgb"></iframe>
   </div>
-  <div id="review-cards" class="grid"></div>
+  <div id="review-carousel" role="region" aria-roledescription="carousel" aria-label="Google review screenshots" hidden>
+    <div id="review-images" tabindex="0" aria-label="Customer reviews">
+      <!-- Add one linked screenshot per review, with the review text as image alt text. -->
+    </div>
+    <div class="review-controls">
+      <button type="button" aria-label="Previous review">←</button>
+      <span aria-live="polite"></span>
+      <button type="button" aria-label="Next review">→</button>
+    </div>
+  </div>
 </section>
 <script src="reviews.js" defer></script>
 </main>

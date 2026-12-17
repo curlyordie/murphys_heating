@@ -1,35 +1,37 @@
-const section = document.querySelector('#reviews');
-const observer = new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting) return;
-  observer.disconnect();
-  loadReviews().catch(() => {}); // Leave the Google listing and links in place.
-}, {rootMargin: '300px'});
-observer.observe(section);
+const carousel = document.querySelector('#review-carousel');
+const track = carousel.querySelector('#review-images');
+const slides = Array.from(track.children);
 
-async function loadReviews() {
-  const response = await fetch('/api/reviews');
-  if (response.status !== 200) return;
-  const {rating, userRatingCount, reviews = []} = await response.json();
-  const selected = reviews.filter(r => r.text?.text && r.authorAttribution?.displayName).slice(0, 3);
-  if (!selected.length) return;
-  const summary = section.querySelector('#rating');
-  summary.textContent = rating + ' out of 5 on Google Maps · ' + userRatingCount +
-    (userRatingCount === 1 ? ' review' : ' reviews') + ' · Sorted by relevance';
-  for (const review of selected) {
-    const card = document.createElement('article');
-    const author = review.authorAttribution;
-    const name = document.createElement('a');
-    name.textContent = author.displayName;
-    if (author.uri?.startsWith('https://')) name.href = author.uri;
-    const stars = document.createElement('span');
-    stars.className = 'stars';
-    stars.textContent = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
-    stars.setAttribute('aria-label', review.rating + ' out of 5');
-    const quote = document.createElement('blockquote');
-    quote.textContent = review.text.text;
-    const credit = document.createElement('small');
-    credit.textContent = review.relativePublishTimeDescription + ' · Google Maps';
-    card.append(name, stars, quote, credit);
-    section.querySelector('#review-cards').append(card);
+if (slides.length) {
+  carousel.hidden = false;
+  const controls = carousel.querySelector('.review-controls');
+  const [previous, next] = controls.querySelectorAll('button');
+  const counter = controls.querySelector('span');
+  if (slides.length === 1) controls.remove();
+
+  function current() {
+    return Math.round(track.scrollLeft / track.clientWidth);
   }
+
+  function move(delta) {
+    const index = (current() + delta + slides.length) % slides.length;
+    track.scrollTo({
+      left: index * track.clientWidth,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+
+  function updateCounter() {
+    counter.textContent = (current() + 1) + ' of ' + slides.length;
+  }
+
+  previous.onclick = () => move(-1);
+  next.onclick = () => move(1);
+  track.addEventListener('scroll', updateCounter);
+  track.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  updateCounter();
 }
