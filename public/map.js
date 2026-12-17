@@ -10,8 +10,9 @@ const boundary = [
   [53.468,-2.482]
 ];
 const map = L.map('map', {zoomAnimation:false, scrollWheelZoom:false, zoomSnap:0.1, minZoom:8, maxZoom:18});
+const purple = getComputedStyle(document.body).getPropertyValue('--purple').trim();
 const area = L.polygon(boundary, {
-  color:'#7300ef', weight:3, fillOpacity:0.16, interactive:false
+  color:purple, weight:3, fillOpacity:0.16, interactive:false
 }).addTo(map);
 function fitArea() {
   map.fitBounds(area.getBounds(), {padding:[20,25], animate:false});
@@ -29,7 +30,7 @@ for (const [name, lat, lng] of [
   ['Bolton',53.579,-2.429], ['Bury',53.593,-2.298],
   ['Oldham',53.541,-2.113], ['Manchester',53.48,-2.242]
 ]) {
-  L.circleMarker([lat,lng], {radius:3, color:'#5300ad', fillOpacity:1, interactive:false})
+  L.circleMarker([lat,lng], {radius:3, color:purple, fillOpacity:1, interactive:false})
     .bindTooltip(name,{permanent:true, direction:'top', offset:[0,-3]}).addTo(places);
 }
 const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{

@@ -10,6 +10,15 @@
 <script defer src="map.js"></script>
 </head>
 <body id="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="logo-colours" color-interpolation-filters="sRGB">
+    <!-- Reverse black and white, mapping the flame to #7800FF. -->
+    <feColorMatrix values="0 -.470588 -.529412 0 1
+                           0 0 -1 0 1
+                           0 -1 0 0 1
+                           0 0 0 1 0"/>
+  </filter>
+</svg>
 <header><div class="wrap bar">
 <a class="logo" href="#home">
 <img src="logo.png" width="222" height="74" alt="Murphy’s Plumbing &amp; Heating Services"></a>
@@ -43,7 +52,7 @@
 </div></section>
 <section class="pale" id="about"><div class="wrap block split">
 <div><div class="label">About us</div><h2>Murphy’s Plumbing &amp; Heating Services</h2></div>
-<div><p>We specialise in domestic heating and gas work across the Greater Manchester area. Our Gas Safe engineer is qualified and competent to help with any issue, no matter how big or small. We start with what’s happening in your home, whether it’s a noisy boiler or one room that never warms up.</p><p>We’ll explain the options and agree the work with you before we start.</p><button class="cta" data-quote>Contact <i aria-hidden="true"></i></button></div>
+<div><p>We specialise in domestic heating and gas work across the Greater Manchester area. Our Gas Safe engineers are qualified and competent to help with any issue, no matter how big or small. We start with what’s happening in your home, whether it’s a noisy boiler or one room that never warms up.</p><p>We’ll explain the options and agree the work with you before we start.</p><button class="cta" data-quote>Contact <i aria-hidden="true"></i></button></div>
 </div></section>
 <section class="wrap block split" id="coverage">
 <div>
